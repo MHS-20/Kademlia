@@ -21,6 +21,9 @@ func NewRoutingTable(self NodeID) *RoutingTable {
 
 func (rt *RoutingTable) Update(c Contact) {
 	cpl := rt.self.Cpl(c.ID)
+	if cpl >= IDBits {
+		return
+	}
 	rt.buckets[cpl].Update(c)
 }
 
@@ -40,9 +43,9 @@ func (rt *RoutingTable) FindClosest(target NodeID, n int) []Contact {
 
 	rt.mu.RLock()
 
-	walkOrder := make([]int, 0, IDBits)
+	walkOrder := make([]int, 0, IDBits+1)
 	walkOrder = append(walkOrder, cpl)
-	for off := 1; off < IDBits; off++ {
+	for off := 1; off <= IDBits; off++ {
 		if cpl-off >= 0 {
 			walkOrder = append(walkOrder, cpl-off)
 		}

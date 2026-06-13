@@ -321,8 +321,11 @@ func (node *Node) lookup(target NodeID, findValue bool) ([]Contact, []byte, erro
 				return nil, r.value, nil
 			}
 			for _, n := range r.nodes {
-				if !queried[n.ID] && n.ID != node.self.ID {
-					shortlist = append(shortlist, n)
+				if n.ID != node.self.ID {
+					node.rt.Update(n)
+					if !queried[n.ID] {
+						shortlist = append(shortlist, n)
+					}
 				}
 			}
 		}
