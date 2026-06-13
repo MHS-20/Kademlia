@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sentinel/kademlia/kademlia"
+	"github.com/MHS-20/Kademlia/kademlia"
 )
 
 func main() {
